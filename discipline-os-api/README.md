@@ -1,72 +1,61 @@
 # DisciplineOS Backend API
 
-Core service for DisciplineOS — handles tasks, habits, scoring, and analytics.
+Spring Boot API for authentication, tasks, habits, reflections, identity, and analytics.
 
-## Technologies
+## Requirements
 
-- **Java 17**
-- **Spring Boot 3.2**
-- **Spring Security (JWT)**
-- **Spring Data JPA / Hibernate**
-- **PostgreSQL 15+**
-- **Lombok**
-- **Maven**
+- Java 17
+- Maven 3.6 or later
+- PostgreSQL 14 or later
 
----
+## Local setup
 
-## PostgreSQL Setup (Required before running)
+Create a PostgreSQL database named `disciplineos`, then set the database password in your environment. The application reads `DB_URL` (defaults to `jdbc:postgresql://localhost:5432/disciplineos`), `DB_USERNAME` (defaults to `postgres`), and `DB_PASSWORD`.
 
-1. **Install PostgreSQL** from https://www.postgresql.org/download/windows/
-   - Choose a local password and keep it out of source control.
-
-2. **Create the database** — open pgAdmin or psql and run:
-   ```sql
-   CREATE DATABASE disciplineos;
-   ```
-
-3. **Configure the database credentials** using environment variables. Set
-   `DB_PASSWORD` before starting the server. For local development, you can
-   also create `src/main/resources/application-local.properties`; this file is
-   ignored by Git.
-
----
-
-## Running the Server
+From this directory, run:
 
 ```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=local
+mvn spring-boot:run
 ```
 
-The server starts on **http://localhost:8080**.
-Hibernate will auto-create all tables on first run (`ddl-auto: update`).
+Flyway applies the migrations from `src/main/resources/db/migration` at startup. Hibernate validates the resulting schema. The API listens on port 8080 by default.
 
----
+For a Docker Compose setup, run `docker compose up --build` from this directory after setting `DB_PASSWORD` and `JWT_SECRET` in the environment. Compose starts PostgreSQL and the API.
 
-## Environment Variables
+## Configuration
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `JWT_SECRET` | Optional | Base64 JWT secret. A dev default is used if not set. |
-| `CORS_ALLOWED_ORIGINS` | Optional | Comma-separated allowed origins. Defaults to `http://localhost:3000` |
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/disciplineos` | PostgreSQL JDBC URL |
+| `DB_USERNAME` | `postgres` | Database user |
+| `DB_PASSWORD` | none | Database password |
+| `JWT_SECRET` | Development key in application config | Base64 signing key; set a private key outside development |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated allowed frontend origins |
+| `MAIL_ENABLED` | `false` | Enable email verification messages |
+| `MAIL_HOST`, `MAIL_PORT` | `smtp.gmail.com`, `587` | SMTP server settings |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | empty | SMTP credentials |
+| `MAIL_FROM` | `no-reply@disciplineos.local` | Sender address |
+| `OTP_EXPIRATION_MINUTES` | `10` | Email verification code lifetime |
 
----
+Keep local credentials in environment variables or an ignored local configuration file; do not commit secrets.
 
-## API Endpoints
+## API documentation
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/auth/register` | Register a new user |
-| POST | `/api/v1/auth/login` | Login and receive JWT |
-| GET | `/api/v1/tasks` | List tasks for a date |
-| POST | `/api/v1/tasks` | Create a task |
+When the backend is running, Swagger UI is available at <http://localhost:8080/swagger-ui/index.html> and the OpenAPI document at <http://localhost:8080/v3/api-docs>.
+
+## Main endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/v1/auth/register` | Register an account |
+| POST | `/api/v1/auth/login` | Log in |
+| GET, POST | `/api/v1/tasks` | List and create tasks |
 | PATCH | `/api/v1/tasks/{id}/toggle` | Toggle task completion |
-| GET | `/api/v1/habits` | List habits |
-| POST | `/api/v1/habits` | Create a habit |
+| GET, POST | `/api/v1/habits` | List and create habits |
 | PATCH | `/api/v1/habits/{id}/toggle` | Toggle habit completion |
-| GET | `/api/v1/daily-logs/{date}` | Get daily log + score |
-| POST | `/api/v1/daily-logs/{date}/reflection` | Save daily reflection |
-| GET | `/api/v1/analytics/summary` | 30-day performance summary |
-| GET | `/api/v1/analytics/weekly-scores` | Last 7 day scores |
-| GET | `/api/v1/analytics/radar-data` | Life area radar chart data |
-| GET | `/api/v1/identity` | Get user identity |
-| PATCH | `/api/v1/identity` | Update user identity |
+| GET | `/api/v1/daily-logs/{date}` | Get a daily log and score |
+| POST | `/api/v1/daily-logs/{date}/reflection` | Save a reflection |
+| GET | `/api/v1/analytics/summary` | Get the 30-day summary |
+| GET | `/api/v1/analytics/weekly-scores` | Get recent daily scores |
+| GET | `/api/v1/analytics/radar-data` | Get life-area data |
+| GET, PATCH | `/api/v1/identity` | Read or update identity |
