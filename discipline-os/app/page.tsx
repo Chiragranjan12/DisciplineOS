@@ -86,7 +86,7 @@ export default function DashboardPage() {
         <div className="absolute -right-2 -top-12 h-40 w-40 rounded-full border border-[#C6A75E]/10" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A75E]"><Sparkles className="h-3.5 w-3.5" /> Your daily practice</div>
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A75E]"><Sparkles className="h-3.5 w-3.5" /> Your daily practice <span className="rounded-full border border-[#4A7C59]/30 bg-[#4A7C59]/10 px-2 py-0.5 text-[9px] tracking-[0.12em] text-[#78A987]">Keep showing up</span></div>
             <h1 className="text-2xl font-semibold tracking-tight text-[#F2F0EB] md:text-3xl">Make today count.</h1>
             <p className="mt-2 max-w-xl text-sm text-[#9A9693]">Small promises kept are how you become who you want to be. Start with the next one.</p>
           </div>
