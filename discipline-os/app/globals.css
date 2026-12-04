@@ -71,10 +71,17 @@ html {
 
 body {
   background-color: #111214;
+  background-image: radial-gradient(ellipse at 48% -20%, rgba(198, 167, 94, 0.075), transparent 42%);
+  background-attachment: fixed;
   color: #E8E6E1;
   font-family: "Inter", system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────────── */

@@ -10,7 +10,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { WeeklyTrendChart, LifeAreaRadarChart, ContributionBarChart } from "@/components/features/charts/DashboardCharts";
 import { NarrativeFeedback } from "@/components/features/NarrativeFeedback";
 import { getScoreColor, getScoreLabel, getMomentum, getRadarInterpretation } from "@/lib/scoreUtils";
-import { CheckCircle2, Circle, TrendingUp, TrendingDown, Minus, Target } from "lucide-react";
+import { CheckCircle2, Circle, TrendingUp, TrendingDown, Minus, Target, ArrowUpRight, Sparkles } from "lucide-react";
 import type { LifeArea } from "@/types";
 
 const lifeAreaColors: Record<LifeArea, string> = {
@@ -80,9 +80,23 @@ export default function DashboardPage() {
   const radarInterpretation = getRadarInterpretation(radarData || []);
 
   return (
-    <div className="flex flex-col h-full w-full overflow-auto p-4">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 pb-8">
+      <div className="relative overflow-hidden rounded-2xl border border-[#34332d] bg-[radial-gradient(ellipse_at_top_right,_rgba(198,167,94,0.16),_transparent_50%),linear-gradient(120deg,#1b1c1e,#151617)] px-6 py-6 md:px-8 md:py-7">
+        <div className="absolute -right-10 -top-20 h-56 w-56 rounded-full border border-[#C6A75E]/10" />
+        <div className="absolute -right-2 -top-12 h-40 w-40 rounded-full border border-[#C6A75E]/10" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A75E]"><Sparkles className="h-3.5 w-3.5" /> Your daily practice</div>
+            <h1 className="text-2xl font-semibold tracking-tight text-[#F2F0EB] md:text-3xl">Make today count.</h1>
+            <p className="mt-2 max-w-xl text-sm text-[#9A9693]">Small promises kept are how you become who you want to be. Start with the next one.</p>
+          </div>
+          <button onClick={() => router.push('/commitments')} className="group inline-flex w-fit items-center gap-2 rounded-lg bg-[#C6A75E] px-4 py-2.5 text-sm font-semibold text-[#171613] transition hover:bg-[#D6BB7B]">
+            Plan your day <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+        </div>
+      </div>
       {/* Score Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Discipline Score Card */}
         <Card className="md:col-span-1">
           <div className="flex items-start justify-between mb-2">
@@ -171,7 +185,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Middle Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Life Area Radar */}
         <Card className="flex flex-col flex-1">
           <SectionHeader

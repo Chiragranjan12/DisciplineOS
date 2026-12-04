@@ -12,9 +12,9 @@ export function Card({ children, className, padded = true, hoverable = false }: 
     return (
         <div
             className={cn(
-                "rounded bg-[#18191C] border border-[#2A2D33]",
+                "rounded-xl bg-[linear-gradient(145deg,rgba(30,32,36,0.96),rgba(23,24,27,0.98))] border border-[#2A2D33] shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
                 padded && "p-5",
-                hoverable && "transition-colors duration-150 hover:border-[#3A3D43] cursor-pointer",
+                hoverable && "transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5b5139] hover:shadow-[0_12px_36px_rgba(0,0,0,0.22)] cursor-pointer",
                 className
             )}
         >
