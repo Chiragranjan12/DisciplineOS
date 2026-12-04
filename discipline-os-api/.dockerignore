@@ -1,0 +1,10 @@
+﻿# Keep local files and generated output out of the Docker build context.
+.git
+.env
+.env.*
+!.env.example
+target
+**/target
+node_modules
+.next
+build

@@ -17,16 +17,17 @@ Core service for DisciplineOS — handles tasks, habits, scoring, and analytics.
 ## PostgreSQL Setup (Required before running)
 
 1. **Install PostgreSQL** from https://www.postgresql.org/download/windows/
-   - During install, set username: `postgres` and password: `Chir@gMishr@12`
+   - Choose a local password and keep it out of source control.
 
 2. **Create the database** — open pgAdmin or psql and run:
    ```sql
    CREATE DATABASE disciplineos;
    ```
 
-3. **Create local properties file** — create the file:
-   `discipline-os-api/src/main/resources/application-local.properties`
-   with your local credentials (see application-local.properties.example)
+3. **Configure the database credentials** using environment variables. Set
+   `DB_PASSWORD` before starting the server. For local development, you can
+   also create `src/main/resources/application-local.properties`; this file is
+   ignored by Git.
 
 ---
 
